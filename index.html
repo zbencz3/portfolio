@@ -292,6 +292,138 @@
       </div>
     </section>
 
+    <section aria-labelledby="harness-h">
+      <pre class="prompt"><span class="muted">$</span> cat harness.md</pre>
+      <h2 id="harness-h" class="sr-only">How I set up AI coding agents</h2>
+      <p class="lede">
+        Most of the products above were built with Claude Code. This is how I
+        set it up so that it follows my rules across about forty projects, and
+        why each piece sits where it does. One idea runs through all of it:
+        put every rule in the cheapest place that still holds.
+      </p>
+      <ol class="projects harness">
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">01</span>
+            <h3>A short file that is always loaded</h3>
+            <span class="kind">always on</span>
+          </div>
+          <p class="desc">
+            One file of about 180 lines with the rules every project shares:
+            commits, testing, how big a change may be, what to do when a bug is
+            found. Each stack (iOS, TypeScript, Python) adds one short file of
+            its own.
+          </p>
+          <p class="why"><b>why</b> Every line here is read in every session and
+            competes with every other line for attention. A rule only stays if
+            it is needed on most turns.</p>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">02</span>
+            <h3>Rules that load when a file is opened</h3>
+            <span class="kind">on demand</span>
+          </div>
+          <p class="desc">
+            Detailed rules are tied to file patterns. The CloudKit sync traps
+            load when a data model is opened, the testing rules when a test
+            file is, the subscription checks when a paywall is.
+          </p>
+          <p class="why"><b>why</b> An iOS session used to start with about
+            22,000 tokens of rules. After the split it starts with about 8,400,
+            and the rest arrives when it is relevant.</p>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">03</span>
+            <h3>Skills for procedures</h3>
+            <span class="kind">on demand</span>
+          </div>
+          <p class="desc">
+            Multi-step work lives in skills: cutting an App Store release,
+            verifying a change, scaffolding a new bot. Only a one-line
+            description is loaded until the skill is needed.
+          </p>
+          <p class="why"><b>why</b> A 300-line release checklist is used a few
+            times a month. It should not cost attention on every other day.</p>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">04</span>
+            <h3>Hooks for rules that must hold</h3>
+            <span class="kind">enforced</span>
+          </div>
+          <p class="desc">
+            If code can check a rule, code checks it. Before every commit a
+            hook looks for weakened tests, runs the project&rsquo;s fast test
+            gate, and asks a second model that sees only the diff and the
+            commit message to review it. Other hooks stop secrets from being
+            written into tracked files, refuse force pushes, ask before a push
+            to production, and do not let a turn end while the build is red.
+          </p>
+          <p class="why"><b>why</b> An instruction can be forgotten late in a
+            long session. A hook runs every time, and its refusal message tells
+            the agent what to do next.</p>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">05</span>
+            <h3>Locked-down background calls</h3>
+            <span class="kind">security</span>
+          </div>
+          <p class="desc">
+            Scheduled jobs that call the model from a script get an explicit
+            list of tools and no connectors. A call that can read files never
+            also has the web: reading and answering run as two separate steps.
+          </p>
+          <p class="why"><b>why</b> These jobs read text I do not control, such
+            as web pages and chat messages. I measured that pre-approving a
+            tool does not take the other tools away, so the allowlist has to
+            be explicit.</p>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">06</span>
+            <h3>The setup is code, with tests</h3>
+            <span class="kind">maintained</span>
+          </div>
+          <p class="desc">
+            Everything lives in one versioned repository and an installer
+            links it into place. The hooks have 95 tests that run before every
+            commit to the setup. An A/B harness replays the same tasks under
+            two versions of the rules, and its graders are self-tested too.
+          </p>
+          <p class="why"><b>why</b> A guard that is silently broken is worse
+            than no guard, because I would still trust it.</p>
+        </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">07</span>
+            <h3>Logs, so the setup can be corrected</h3>
+            <span class="kind">measured</span>
+          </div>
+          <p class="desc">
+            Every commit the gate blocks is logged with the finding and the
+            answer. In three weeks the weakened-test check blocked 29 commits,
+            and most of those were false alarms. Three kinds kept coming
+            back: a renamed test, a skip inside a brand-new test, and a count
+            that grew with new data. The check now knows all three.
+          </p>
+          <p class="why"><b>why</b> A check that cries wolf teaches everyone,
+            the agent included, to argue with it. Without the log I would not
+            have known which cases to fix.</p>
+        </li>
+
+      </ol>
+    </section>
+
     <footer>
       <pre class="prompt"><span class="muted">$</span> contact</pre>
       <ul class="contact">
