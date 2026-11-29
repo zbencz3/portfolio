@@ -230,12 +230,15 @@
             surveying and cadastre law: 18 acts, about 2,400 articles. Every
             result cites its act and article with the official source, and
             repealed law is flagged with what replaced it, never shown as
-            current. Hungarian questions reach the Romanian corpus through a
-            glossary. Pure-Python keyword search, no embeddings, no API key;
-            124 tests.
+            current. Search is hybrid: a pure-Python keyword index fused by
+            rank with optional Voyage embeddings, so a Hungarian question finds
+            the Romanian article that shares no word with it. A retrieval eval
+            with no model in the loop measures it: on 12 benchmark questions,
+            the needed articles found in the top 5 went from 3 of 18 to 12 of
+            18. Without an API key it runs on keywords alone. 141 tests.
           </p>
           <ul class="tech">
-            <li>Python</li><li>MCP</li><li>BM25 search</li><li>stdio / streamable HTTP</li><li>pytest</li>
+            <li>Python</li><li>MCP</li><li>BM25 search</li><li>Voyage embeddings</li><li>rank fusion (RRF)</li><li>retrieval evaluation</li><li>pytest</li>
           </ul>
           <ul class="links">
             <li><a href="https://github.com/zbencz3/jog-mcp" target="_blank" rel="noopener">source &rarr;</a></li>
