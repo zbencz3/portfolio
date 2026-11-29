@@ -245,6 +245,31 @@
             <li><a href="https://github.com/zbencz3/jog-mcp" target="_blank" rel="noopener">source &rarr;</a></li>
           </ul>
         </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">03</span>
+            <h3>plotfinder</h3>
+            <span class="kind">research &middot; open source</span>
+          </div>
+          <p class="desc">
+            Find a film by describing its plot, not its name. Keyword search
+            (BM25), embeddings and a hybrid of both, measured on 5,000
+            Wikipedia film plots with hand-written queries; the blind half was
+            hash-committed before any run and scored once.
+            Blind recall@5: keyword 0.87, embeddings 0.83, hybrid 0.93; each
+            method fails on queries the other gets right.
+            Everything runs in the browser: the query is embedded on the
+            device, so there is no server, no API key and no running cost.
+          </p>
+          <ul class="tech">
+            <li>Python</li><li>sentence-transformers</li><li>FAISS</li><li>BM25</li><li>transformers.js</li><li>retrieval evaluation</li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://zbencz3.github.io/plotfinder/" target="_blank" rel="noopener">demo &rarr;</a></li>
+            <li><a href="https://github.com/zbencz3/plotfinder" target="_blank" rel="noopener">source &rarr;</a></li>
+          </ul>
+        </li>
       </ol>
     </section>
 
