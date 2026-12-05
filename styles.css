@@ -292,3 +292,8 @@ footer { margin-top: 64px; }
 }
 
 ::selection { background: var(--accent-dim); color: var(--fg); }
+
+/* A project's screenshot: full column width, linked to the live page. */
+.shot { display: block; margin: 12px 0 14px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot:hover, .shot:focus-visible { border-color: var(--accent-dim); }

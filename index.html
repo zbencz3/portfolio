@@ -272,6 +272,38 @@
             <li><a href="https://github.com/zbencz3/plotfinder" target="_blank" rel="noopener">source &rarr;</a></li>
           </ul>
         </li>
+
+        <li class="project">
+          <div class="project-head">
+            <span class="idx">04</span>
+            <h3>Kountr pipeline</h3>
+            <span class="kind">research &middot; open source</span>
+          </div>
+          <a class="shot" href="https://zbencz3.github.io/kountr/" target="_blank" rel="noopener">
+            <img src="images/kountr-pipeline.png" width="1568" height="529" loading="lazy"
+                 alt="The pipeline as a live canvas: intake, triage, Gate A (you decide), plan, implement, self-verify, pull request, CI and review, human merge (you decide), release, Gate B (you decide), external testers, tester signals.">
+          </a>
+          <p class="desc">
+            An agentic release pipeline around a small iOS app: a GitHub issue
+            becomes a reviewed pull request and a TestFlight build, with a coding
+            agent doing the engineering inside a safety model and a person
+            deciding at the gates. No job ever holds untrusted text, secrets and
+            write access at once: the agent edits in one job, its code runs in
+            another with no secrets, and only the owner can approve or merge.
+            First two days: 4 of 4 agent pull requests merged, $0.26 of model use
+            per merged change. On six real bugs replayed from the app&rsquo;s
+            history it fixed 5; the miss is written up. Live status page,
+            decision records, a rollout RFC, and approvals that can also run
+            through n8n.
+          </p>
+          <ul class="tech">
+            <li>GitHub Actions</li><li>Claude Code (headless)</li><li>Claude API</li><li>Python</li><li>Swift</li><li>n8n</li><li>GitHub Projects</li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://zbencz3.github.io/kountr/" target="_blank" rel="noopener">live pipeline &rarr;</a></li>
+            <li><a href="https://github.com/zbencz3/kountr" target="_blank" rel="noopener">source &rarr;</a></li>
+          </ul>
+        </li>
       </ol>
     </section>
 
